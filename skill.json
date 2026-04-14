@@ -1,0 +1,60 @@
+{
+  "name": "brain",
+  "version": "1.0.0",
+  "description": "Local hybrid search with Ollama embeddings - Keyword + Vector + RRF fusion",
+  "author": "Brain Contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/tosspi/brain-search",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tosspi/brain-search.git"
+  },
+  "requirements": {
+    "python": ">=3.8",
+    "ollama": "nomic-embed-text"
+  },
+  "tools": [
+    {
+      "name": "brain_init",
+      "description": "Initialize brain database",
+      "command": "python3 skills/brain/brain_cli.py init"
+    },
+    {
+      "name": "brain_put",
+      "description": "Add or update a page",
+      "command": "python3 skills/brain/brain_cli.py put {slug} {file} [--type {type}] [--title {title}]"
+    },
+    {
+      "name": "brain_get",
+      "description": "Get a page by slug",
+      "command": "python3 skills/brain/brain_cli.py get {slug}"
+    },
+    {
+      "name": "brain_search",
+      "description": "Keyword search",
+      "command": "python3 skills/brain/brain_cli.py search {query} [-n {limit}]"
+    },
+    {
+      "name": "brain_query",
+      "description": "Hybrid search (keyword + vector + RRF)",
+      "command": "python3 skills/brain/brain_cli.py query {question} [-n {limit}]"
+    },
+    {
+      "name": "brain_stats",
+      "description": "Show brain statistics",
+      "command": "python3 skills/brain/brain_cli.py stats"
+    },
+    {
+      "name": "brain_list",
+      "description": "List all pages",
+      "command": "python3 skills/brain/brain_cli.py list [--type {type}] [--tag {tag}] [-n {limit}]"
+    },
+    {
+      "name": "brain_delete",
+      "description": "Delete a page",
+      "command": "python3 skills/brain/brain_cli.py delete {slug}"
+    }
+  ],
+  "keywords": ["search", "embeddings", "ollama", "knowledge", "rag"],
+  "categories": ["knowledge", "search"]
+}
