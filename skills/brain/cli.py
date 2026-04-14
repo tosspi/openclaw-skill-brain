@@ -6,8 +6,12 @@ Brain CLI - Command line interface
 import argparse
 import json
 import sys
-from .core import BrainEngine
-from .search import HybridSearch
+try:
+    from .core import BrainEngine
+    from .search import HybridSearch
+except ImportError:
+    from core import BrainEngine
+    from search import HybridSearch
 
 
 def main():
